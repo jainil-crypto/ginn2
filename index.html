@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ginn | Your AI Executor &amp; Second Brain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@500;600;800&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F4ECDD;
+            color: #143F3A;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(244, 236, 221, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(20, 63, 58, 0.05);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(95, 194, 174, 0.1) 0%, rgba(244, 236, 221, 0) 70%);
+        }
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#80aaa3",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#00201d",
+                      "tertiary-fixed": "#ffdbcf",
+                      "surface-container-low": "#fbf3e4",
+                      "glass-border": "rgba(20, 63, 58, 0.08)",
+                      "secondary-fixed": "#92f4df",
+                      "on-secondary-fixed-variant": "#005045",
+                      "forest-primary": "#143F3A",
+                      "on-tertiary-fixed": "#311308",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#007060",
+                      "surface-container-highest": "#e9e2d3",
+                      "inverse-primary": "#a4cfc8",
+                      "surface-variant": "#e9e2d3",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#cb9684",
+                      "tertiary-container": "#542f22",
+                      "surface-cream": "#F4ECDD",
+                      "on-background": "#1e1b12",
+                      "on-secondary-fixed": "#00201b",
+                      "surface-dim": "#e1d9cb",
+                      "tertiary-fixed-dim": "#f2baa7",
+                      "surface-tint": "#3d6660",
+                      "primary-fixed": "#bfebe4",
+                      "surface-bright": "#fff8ef",
+                      "secondary-container": "#8ff1dc",
+                      "inverse-surface": "#343026",
+                      "secondary": "#006b5c",
+                      "surface-container-high": "#efe7d8",
+                      "background": "#fff8ef",
+                      "on-surface": "#1e1b12",
+                      "primary-container": "#143f3a",
+                      "error": "#ba1a1a",
+                      "outline": "#717977",
+                      "secondary-fixed-dim": "#75d8c3",
+                      "mint-accent": "#5FC2AE",
+                      "on-surface-variant": "#404847",
+                      "inverse-on-surface": "#f8f0e1",
+                      "on-tertiary-fixed-variant": "#643d2f",
+                      "outline-variant": "#c0c8c6",
+                      "on-primary-fixed-variant": "#244e48",
+                      "tertiary": "#3a1a0f",
+                      "surface": "#fff8ef",
+                      "on-tertiary": "#ffffff",
+                      "ink-deep": "#16181C",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#a4cfc8",
+                      "primary": "#002824",
+                      "surface-container": "#f5edde"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "section-gap": "120px",
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "gutter": "32px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "display-xl-mobile": ["Hanken Grotesk"],
+                      "display-xl": ["Hanken Grotesk"],
+                      "label-mono": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-xl-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "display-xl": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body-md text-on-surface bg-surface-cream">
+<!-- Navbar -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-container-max rounded-full backdrop-blur-xl border border-glass-border bg-surface-cream/80 dark:bg-primary/80 shadow-sm flex justify-between items-center px-6 py-3 z-50">
+<div class="font-display-xl text-body-lg font-bold tracking-tight text-forest-primary dark:text-surface-cream">Ginn</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant/70 dark:text-surface-variant/70 hover:text-forest-primary transition-colors duration-300 font-body-md text-body-md" href="#">Product</a>
+<a class="text-on-surface-variant/70 dark:text-surface-variant/70 hover:text-forest-primary transition-colors duration-300 font-body-md text-body-md" href="#">Features</a>
+<a class="text-on-surface-variant/70 dark:text-surface-variant/70 hover:text-forest-primary transition-colors duration-300 font-body-md text-body-md" href="#">Integrations</a>
+<a class="text-on-surface-variant/70 dark:text-surface-variant/70 hover:text-forest-primary transition-colors duration-300 font-body-md text-body-md" href="#">Security</a>
+<a class="text-on-surface-variant/70 dark:text-surface-variant/70 hover:text-forest-primary transition-colors duration-300 font-body-md text-body-md" href="#">About</a>
+</div>
+<button class="bg-forest-primary text-surface-cream px-6 py-2 rounded-full font-body-md text-body-md hover:scale-105 transition-transform active:scale-95 duration-200">Join Waitlist</button>
+</nav>
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center items-center px-margin-mobile md:px-margin-desktop relative overflow-hidden hero-gradient">
+
+<div class="relative z-10 text-center max-w-4xl fade-in-up">
+<div class="flex justify-center mb-8">
+<span class="px-4 py-1.5 rounded-full bg-mint-accent/10 text-mint-accent font-label-mono text-label-mono flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-mint-accent animate-pulse"></span>
+                    AI EXECUTOR 1.0 IS HERE
+                </span>
+</div>
+<h1 class="font-display-xl text-display-xl-mobile md:text-display-xl text-forest-primary mb-6">Meet Ginn</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 stagger-1">
+                Your AI executor. Your memory. Your second brain. Instead of simply answering questions, Ginn actually gets things done.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center stagger-2">
+<button class="bg-forest-primary text-surface-cream px-10 py-4 rounded-full font-body-lg text-body-lg hover:bg-forest-primary/90 transition-all flex items-center justify-center gap-2 group">
+                    Join the Waitlist
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border border-forest-primary/20 bg-surface-cream/50 backdrop-blur-sm text-forest-primary px-10 py-4 rounded-full font-body-lg text-body-lg hover:bg-forest-primary/5 transition-all">
+                    Watch Demo
+                </button>
+</div>
+</div>
+<div class="mt-24 w-full max-w-container-max fade-in-up stagger-3 px-4">
+<div class="rounded-[24px] border border-glass-border bg-surface-container-high/50 aspect-video overflow-hidden shadow-sm relative group">
+<img class="w-full h-full object-cover" data-alt="A high-end, minimalist dashboard of a futuristic AI productivity tool showing clean, spacious layouts with forest teal and mint accent colors. Soft sunlight hits a clean desk setup in the background, creating an atmosphere of focus and professional calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyAjqW0fXNHhkLeeErhA6qCt0o9-qiLydwDDtHLqGcN70zoSneiSDjM9XXVVgumzJj1lqkJ56e9ZlNnI7bIsBV6rTZtIwOm-l0IsH8ogcmO54XDQMjAj0qeriQTZYjYMpC-f_cVy7SS2yu5I7l55GlS_4nvSBDm7y0yoFEwfASdq5o_SeFeqSOpGH4zLBSE4oK1Z_CDXouXeSOElyAPZ6AvPV35jy9CsbHDhMTXwrD7I39SUJs89K41RqkkRVx31dHkQ0z_Nfnm48"/>
+<div class="absolute inset-0 flex items-center justify-center bg-forest-primary/5 group-hover:bg-transparent transition-colors duration-500">
+<div class="w-20 h-20 rounded-full bg-surface-cream flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-forest-primary text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Boom! -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-gutter items-center">
+<div class="order-2 md:order-1">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-6">Boom! Meet Ginn.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                    Your trusted AI executor has arrived. No rubbing required. No three-wish limit. Ginn is the first intelligence designed to transcend the chat box and enter the real world.
+                </p>
+<div class="flex items-center gap-4 text-mint-accent">
+<span class="material-symbols-outlined text-4xl">auto_awesome</span>
+<span class="font-body-lg font-medium">Infinite capability, zero friction.</span>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<div class="rounded-[24px] bg-surface-cream aspect-square flex items-center justify-center relative overflow-hidden">
+
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: You Wish. I Execute. -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="max-w-container-max mx-auto text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-6">You Wish. I Execute.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                While others generate text, Ginn generates progress. It logs into your tools, negotiates your schedule, and clears your plate.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-container-max mx-auto">
+<div class="p-8 rounded-[24px] bg-surface-container-high border border-glass-border hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-mint-accent text-3xl mb-4">task_alt</span>
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-3">Action Over Words</h3>
+<p class="text-on-surface-variant">Instead of explaining how to organize a trip, Ginn books the flights and adds them to your calendar.</p>
+</div>
+<div class="p-8 rounded-[24px] bg-surface-container-high border border-glass-border hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-mint-accent text-3xl mb-4">account_tree</span>
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-3">Complex Workflows</h3>
+<p class="text-on-surface-variant">Chain multiple apps together seamlessly. From email intake to CRM updates and Slack notifications.</p>
+</div>
+<div class="p-8 rounded-[24px] bg-surface-container-high border border-glass-border hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-mint-accent text-3xl mb-4">bolt</span>
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-3">Instant Execution</h3>
+<p class="text-on-surface-variant">Real-time processing ensures that as soon as you think of a task, it's already in motion.</p>
+</div>
+</div>
+</section>
+<!-- Section 3: Memory Graph -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-forest-primary text-surface-cream rounded-[48px] mx-4 my-20">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-gutter items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6 text-mint-accent">Total Recall. <br/><span class="text-surface-cream opacity-60">(Itty-Bitty Brain Strain.)</span></h2>
+<p class="font-body-lg text-body-lg mb-8 opacity-80 leading-relaxed">
+                    Ginn remembers everything so you don't have to. It maps your connections, preferences, and meeting histories into a persistent memory graph that evolves with you.
+                </p>
+<div class="space-y-4">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-mint-accent">hub</span>
+<p>Context-aware memory indexing</p>
+</div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-mint-accent">psychology</span>
+<p>Learns your tonal preferences and style</p>
+</div>
+</div>
+</div>
+<div class="relative h-[500px]">
+
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 rounded-full border border-mint-accent/20 animate-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Section 4: Traditional vs Ginn (Comparison) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary">The AI That Actually Does Things.</h2>
+</div>
+<div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+<div class="bg-surface-cream p-10 rounded-[24px] border border-glass-border">
+<p class="font-label-mono text-label-mono mb-4 text-on-surface-variant uppercase tracking-widest">Traditional AI</p>
+<div class="space-y-4 mb-8">
+<div class="p-4 bg-white/50 rounded-lg text-on-surface-variant/60 italic text-sm">"Tell me how to schedule a meeting with Sarah."</div>
+<div class="p-4 bg-forest-primary/5 rounded-lg text-sm border border-forest-primary/10">"To schedule a meeting, open your calendar, find a free slot, type Sarah's email, and click send. Here is a list of best practices for email subject lines..."</div>
+</div>
+<div class="flex items-center gap-2 text-error font-medium">
+<span class="material-symbols-outlined">close</span>
+                    Work remains on your plate
+                </div>
+</div>
+<div class="bg-mint-accent/10 p-10 rounded-[24px] border border-mint-accent/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-mint-accent animate-spin" style="animation-duration: 3s;">settings</span>
+</div>
+<p class="font-label-mono text-label-mono mb-4 text-mint-accent uppercase tracking-widest">Ginn AI</p>
+<div class="space-y-4 mb-8">
+<div class="p-4 bg-white rounded-lg text-forest-primary font-medium text-sm">"Schedule a meeting with Sarah next week."</div>
+<div class="p-4 bg-forest-primary text-white rounded-lg text-sm shadow-lg">"I've found a gap in both your calendars for Tuesday at 2 PM. Invitation sent. I also attached the deck from your last sync."</div>
+</div>
+<div class="flex items-center gap-2 text-forest-primary font-bold">
+<span class="material-symbols-outlined">check_circle</span>
+                    Task completed instantly
+                </div>
+</div>
+</div>
+</section>
+<!-- Section 5: The Digital Crystal Ball -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-cream">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-gutter">
+<div class="flex-1 order-2 md:order-1">
+<div class="space-y-4">
+<div class="glass-card p-6 rounded-[24px] shadow-sm transform -rotate-2 hover:rotate-0 transition-transform">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-label-mono text-mint-accent">PROACTIVE ALERT</span>
+<span class="text-xs text-on-surface-variant/50">2m ago</span>
+</div>
+<p class="text-forest-primary font-medium">Your flight to Tokyo is delayed by 40 minutes. I've updated your car pickup time and notified the hotel.</p>
+</div>
+<div class="glass-card p-6 rounded-[24px] shadow-sm transform rotate-1 hover:rotate-0 transition-transform">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-label-mono text-mint-accent">SUGGESTION</span>
+<span class="text-xs text-on-surface-variant/50">Just now</span>
+</div>
+<p class="text-forest-primary font-medium">You have a focus block in 10 minutes. Should I set your Slack to 'Away' and silence non-urgent pings?</p>
+</div>
+</div>
+</div>
+<div class="flex-1 order-1 md:order-2">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-6">The Digital Crystal Ball</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                    Don't wait to be asked. Ginn anticipates your needs by analyzing patterns in your workflow. It's the assistant that knows what you need before you do.
+                </p>
+<button class="text-forest-primary font-medium flex items-center gap-2 hover:gap-4 transition-all">
+                    Explore proactive features
+                    <span class="material-symbols-outlined">trending_flat</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 6: Master of Your App Universe (Bento) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-4">Master of Your App Universe</h2>
+<p class="text-on-surface-variant font-body-lg">Ginn speaks every language—from JSON to human.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="col-span-2 row-span-2 bg-white rounded-[24px] p-10 flex flex-col justify-between border border-glass-border">
+<div>
+<h4 class="text-2xl font-bold text-forest-primary mb-4">Full Ecosystem Native</h4>
+<p class="text-on-surface-variant">Deep integration with over 200+ business and personal applications. No wrappers, no lag.</p>
+</div>
+<div class="flex flex-wrap gap-4 mt-8">
+<div class="w-12 h-12 rounded-xl bg-surface-cream flex items-center justify-center"><span class="material-symbols-outlined text-forest-primary">mail</span></div>
+<div class="w-12 h-12 rounded-xl bg-surface-cream flex items-center justify-center"><span class="material-symbols-outlined text-forest-primary">calendar_month</span></div>
+<div class="w-12 h-12 rounded-xl bg-surface-cream flex items-center justify-center"><span class="material-symbols-outlined text-forest-primary">database</span></div>
+<div class="w-12 h-12 rounded-xl bg-surface-cream flex items-center justify-center"><span class="material-symbols-outlined text-forest-primary">chat_bubble</span></div>
+<div class="w-12 h-12 rounded-xl bg-surface-cream flex items-center justify-center"><span class="material-symbols-outlined text-forest-primary">description</span></div>
+</div>
+</div>
+<div class="bg-forest-primary text-surface-cream rounded-[24px] p-8 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-mint-accent text-4xl mb-4">sync</span>
+<p class="font-bold">Real-time Sync</p>
+</div>
+<div class="bg-mint-accent text-forest-primary rounded-[24px] p-8 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl mb-4">security</span>
+<p class="font-bold">Encrypted End-to-End</p>
+</div>
+<div class="col-span-2 bg-surface-container-highest rounded-[24px] p-8 flex items-center justify-between border border-glass-border">
+<p class="font-body-lg text-forest-primary">"Ginn, update the Q3 roadmap based on today's transcript."</p>
+<span class="material-symbols-outlined text-mint-accent">bolt</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7-8: Cross-device & Doppelganger -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright overflow-hidden">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-16">
+<div class="space-y-section-gap">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-6">Summon Me Anywhere</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Desktop, mobile, or watch. Ginn is a persistent presence that follows you across your digital life, maintaining context no matter what device you're holding.
+                    </p>
+<div class="mt-8 flex gap-6">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant/40">laptop_mac</span>
+<span class="material-symbols-outlined text-3xl text-on-surface-variant/40">smartphone</span>
+<span class="material-symbols-outlined text-3xl text-on-surface-variant/40">watch_later</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-6">Your Digital Doppelgänger</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Ginn learns your voice, your style, and your reasoning. It can handle routine correspondence, draft replies in your tone, and manage logistics exactly as you would.
+                    </p>
+</div>
+</div>
+<div class="relative">
+<div class="w-full h-full min-h-[400px] rounded-[32px] overflow-hidden border border-glass-border shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A clean, cinematic photograph of multiple Apple devices—an iPhone, a MacBook, and an Apple Watch—all displaying a consistent, elegant AI interface with forest teal tones. The devices are arranged on a light-colored wooden table in a brightly lit, minimalist home office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDqM9fMvu8-A3fts5LmhuePZwfxCF2IT21elFkgREFd1AnanHPd1ln0VN110HI-_nqhpUeP8oqAnhJ1pcIIBCRjpQgDCc423HMUBmDAPROF8VV-KkPVyHPxD5bgSYrMVyxAcPBzNCzFJRmLiy0WmNKM8jg8IHwKIuFTswPo1ILp1ZjlbDpWyGFjs_ZYJ01VRUdBUBeek3BUVIpq8EYU3RBGSubpsT3Epb-LP1n-Q07MXw2tAJcJLW2U3vAb67pOQcUm78fPjTUbr8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 9: Smart Glasses -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop text-center bg-white">
+<div class="max-w-3xl mx-auto">
+<span class="font-label-mono text-mint-accent mb-4 block">FUTURE HARDWARE</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-forest-primary mb-8">Always Nearby. Hands-Free Magic.</h2>
+<p class="font-body-lg text-on-surface-variant mb-12">
+                Designed for the next generation of ambient computing. Ginn lives in the background of your smart eyewear, providing whispers of intelligence when you need them most.
+            </p>
+<div class="relative inline-block">
+<img class="max-w-full h-auto rounded-3xl mx-auto shadow-sm" data-alt="A minimalist, high-contrast silhouette of premium, thin-frame smart glasses against a soft cream background. The design is sleek, editorial, and avoids all bulky tech tropes. A single tiny mint-colored status LED is visible on the temple, pulsing softly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ocdcFf7OJkDY3ZccdKVO721oWmGCp6-YGipIB6oBN_X5twpQkXNCPjx6KqU32UfeFDBoifco16cCebbu902mhR-6wXo4UGLHmimcOuBdAkuXXN6BiPdueIeI57LQga1ddB1LwOJmrLZ6G_rcO8cedWlyo08wXDdDA3idBmsgJ5v5tyHQUP2KdUz-ecGy4UcPtg-kAcS7qjvvXak3sI-pyOWHzBSygj73SgNCMKnNHREpd6fLEn0AOiOnJHFG5fFHYexl5DgGG7c"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="w-4 h-4 bg-mint-accent rounded-full animate-ping opacity-20"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 10-12: Second Brain, Accuracy, Go -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-cream">
+<div class="max-w-container-max mx-auto grid md:grid-cols-3 gap-8">
+<div class="bg-white p-10 rounded-[24px] border border-glass-border">
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-4">Build Your Second Brain</h3>
+<p class="text-on-surface-variant mb-6">An interconnected knowledge graph of every idea, note, and thought you've ever had. Organized automatically.</p>
+<div class="h-40 bg-surface-cream rounded-xl overflow-hidden">
+
+</div>
+</div>
+<div class="bg-white p-10 rounded-[24px] border border-glass-border">
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-4">Mind-Reading Accuracy</h3>
+<p class="text-on-surface-variant mb-6">Search for "that guy I met in London who liked sailing" and Ginn finds the contact and our last email thread.</p>
+<div class="space-y-3">
+<div class="h-10 bg-surface-cream rounded-full w-full animate-pulse"></div>
+<div class="h-10 bg-surface-cream rounded-full w-3/4 animate-pulse"></div>
+</div>
+</div>
+<div class="bg-white p-10 rounded-[24px] border border-glass-border">
+<h3 class="font-headline-lg text-2xl text-forest-primary mb-4">Answers on the Go</h3>
+<p class="text-on-surface-variant mb-6">Fast-flowing knowledge cards delivered exactly when the context requires them. Zero latency.</p>
+<div class="flex flex-col gap-2">
+<div class="p-3 bg-mint-accent/10 rounded-lg text-sm text-forest-primary">Stock: $GINN +4.2%</div>
+<div class="p-3 bg-forest-primary/5 rounded-lg text-sm text-on-surface-variant">Meeting in 5 min: Board Deck</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 13: Privacy & Security -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-forest-primary text-surface-cream relative overflow-hidden">
+
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-gutter relative z-10">
+<div class="flex-1">
+<span class="material-symbols-outlined text-mint-accent text-6xl mb-6">lock</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6">Unbribable. Unhackable. <br/>Entirely Yours.</h2>
+<p class="font-body-lg text-body-lg opacity-80 max-w-lg mb-8">
+                    Your data never trains our models. Your keys are your own. Ginn operates on a zero-knowledge architecture, meaning even we can't see your memories.
+                </p>
+<div class="flex flex-wrap gap-4">
+<span class="px-4 py-2 bg-white/10 rounded-full text-xs font-label-mono">SOC2 TYPE II</span>
+<span class="px-4 py-2 bg-white/10 rounded-full text-xs font-label-mono">GDPR COMPLIANT</span>
+<span class="px-4 py-2 bg-white/10 rounded-full text-xs font-label-mono">END-TO-END ENCRYPTED</span>
+</div>
+</div>
+<div class="flex-1 w-full max-w-md">
+<div class="aspect-square glass-card rounded-full flex items-center justify-center p-12 border-mint-accent/20">
+<div class="w-full h-full rounded-full border-2 border-dashed border-mint-accent/30 animate-[spin_20s_linear_infinite] flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-mint-accent transform -rotate-45">key</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-cream relative overflow-hidden">
+<div class="max-w-container-max mx-auto text-center relative z-10">
+<h2 class="font-display-xl text-display-xl-mobile md:text-headline-lg text-forest-primary mb-8">Ready to Build Your <br/>Second Brain?</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                Join the waitlist for the early access program. Experience the first true AI executor and reclaim your focus.
+            </p>
+<div class="flex flex-col items-center gap-6">
+<div class="w-full max-w-md flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-full border border-glass-border shadow-sm">
+<input class="flex-1 bg-transparent border-none focus:ring-0 px-6 font-body-md py-3" placeholder="Enter your work email" type="email"/>
+<button class="bg-forest-primary text-surface-cream px-8 py-3 rounded-full font-bold hover:bg-forest-primary/90 transition-all">
+                        Join Waitlist
+                    </button>
+</div>
+<p class="text-sm text-on-surface-variant/60">Limited spots available for Q4 Beta. No credit card required.</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface-cream dark:bg-primary border-t border-glass-border">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between gap-gutter items-center md:items-start">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-display-xl text-body-lg font-bold text-forest-primary dark:text-surface-cream">Ginn</div>
+<p class="text-on-surface-variant max-w-xs text-center md:text-left">The intelligent executor for high-performance teams and thinkers.</p>
+</div>
+<div class="flex gap-12 text-on-surface-variant dark:text-surface-variant font-body-md text-body-md">
+<div class="flex flex-col gap-3">
+<p class="font-bold text-forest-primary mb-2">Company</p>
+<a class="hover:text-mint-accent transition-colors duration-200" href="#">Product</a>
+<a class="hover:text-mint-accent transition-colors duration-200" href="#">Careers</a>
+<a class="hover:text-mint-accent transition-colors duration-200" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-3">
+<p class="font-bold text-forest-primary mb-2">Legal</p>
+<a class="hover:text-mint-accent transition-colors duration-200" href="#">Security</a>
+<a class="hover:text-mint-accent transition-colors duration-200" href="#">Privacy</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-20 pt-8 border-t border-glass-border/30 flex flex-col md:flex-row justify-between items-center text-on-surface-variant/50 text-sm gap-4">
+<p>© 2024 Ginn AI. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-forest-primary" href="#">Twitter</a>
+<a class="hover:text-forest-primary" href="#">LinkedIn</a>
+<a class="hover:text-forest-primary" href="#">GitHub</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body></html>
